@@ -1,0 +1,57 @@
+@if (carrito.abierto()) {
+  <div class="fondo" (click)="cerrar()"></div>
+  <aside class="panel" aria-label="Carrito">
+    <div class="cabecera">
+      <h2>Tu pedido</h2>
+      <button class="cerrar" (click)="cerrar()" aria-label="Cerrar">×</button>
+    </div>
+
+    <div class="contenido">
+      @for (l of carrito.lineas(); track l.productoId + l.formato; let i = $index) {
+        <div class="linea">
+          <div>
+            <strong>{{ carrito.buscar(l.productoId).nombre }}</strong><br>
+            <small>{{ carrito.buscar(l.productoId).formatos[l.formato].etiqueta }} · {{ clp(carrito.precio(l)) }} c/u</small>
+          </div>
+          <strong class="nowrap">{{ clp(carrito.precio(l) * l.cantidad) }}</strong>
+          <div class="cantidad">
+            <button (click)="carrito.cambiarCantidad(i, -1)" aria-label="Quitar uno">−</button>
+            <span>{{ l.cantidad }}</span>
+            <button (click)="carrito.cambiarCantidad(i, 1)" aria-label="Agregar uno">+</button>
+          </div>
+        </div>
+      } @empty {
+        <p class="vacio">Tu carrito está vacío. Agrega jamón o tocino para empezar.</p>
+      }
+
+      @if (carrito.lineas().length) {
+        <div class="totales">
+          <span>Subtotal</span><span>{{ clp(carrito.subtotal()) }}</span>
+          @if (carrito.despacho()) {
+            <span>Despacho{{ carrito.costoEnvio() ? '' : ' (gratis)' }}</span><span>{{ clp(carrito.costoEnvio()) }}</span>
+          }
+          <b>Total</b><b>{{ clp(carrito.total()) }}</b>
+          @if (carrito.despacho() && carrito.costoEnvio()) {
+            <span class="note faltan">Te faltan {{ clp(negocio.despachoGratisDesde - carrito.subtotal()) }} para despacho gratis.</span>
+          }
+        </div>
+
+        <form (ngSubmit)="enviar()">
+          <label for="c-nombre">Nombre<input id="c-nombre" name="nombre" [(ngModel)]="nombre" autocomplete="name"></label>
+          <div class="opciones" role="radiogroup" aria-label="Entrega">
+            <label><input type="radio" name="entrega" [checked]="!carrito.despacho()" (change)="carrito.despacho.set(false)"> Retiro en local</label>
+            <label><input type="radio" name="entrega" [checked]="carrito.despacho()" (change)="carrito.despacho.set(true)"> Despacho</label>
+          </div>
+          @if (carrito.despacho()) {
+            <label for="c-direccion">Dirección y comuna<input id="c-direccion" name="direccion" [(ngModel)]="direccion" autocomplete="street-address"></label>
+          }
+          <label for="c-fecha">Fecha preferida<input id="c-fecha" name="fecha" type="date" [min]="manana" [(ngModel)]="fecha"></label>
+          @if (error) { <p class="error">{{ error }}</p> }
+          <button class="btn btn-rojo" type="submit">Enviar pedido por WhatsApp</button>
+          <button class="btn secundario" type="button" (click)="copiar()">Copiar pedido</button>
+          @if (aviso) { <p class="note">{{ aviso }}</p> }
+        </form>
+      }
+    </div>
+  </aside>
+}

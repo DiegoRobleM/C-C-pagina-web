@@ -1,0 +1,5 @@
+.pie { background: var(--red); color: #fff; }
+.columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px; }
+h3 { font-size: 22px; margin-bottom: 8px; }
+p { margin: 0 0 4px; }
+.nota { font-size: 13px; opacity: .8; margin-top: 24px; }

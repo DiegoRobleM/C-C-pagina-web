@@ -1,0 +1,15 @@
+.cabecera { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+.cabecera p { margin: 8px 0 0; max-width: 56ch; color: var(--soft); }
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.chip { min-height: 44px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 0 16px; font: 500 15px "Work Sans"; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 18px; margin-top: 24px; }
+.tarjeta { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.img { aspect-ratio: 4 / 3; border-radius: 0; }
+.cuerpo { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+h3 { font-size: 22px; }
+.cuerpo p { margin: 0; color: var(--soft); font-size: 15px; }
+.tag { align-self: flex-start; background: var(--pink); color: #4a0a14; font-size: 13px; font-weight: 600; border-radius: 99px; padding: 2px 10px; }
+.compra { display: flex; gap: 10px; align-items: center; margin-top: auto; }
+.compra select { flex: 1; }
+.precio { font-weight: 700; font-size: 20px; white-space: nowrap; }

@@ -1,0 +1,6 @@
+.faq { background: var(--paper); }
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; }
+details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+p { margin: 8px 0 0; color: var(--soft); }
+@media (max-width: 760px) { .dos { grid-template-columns: minmax(0, 1fr); } }

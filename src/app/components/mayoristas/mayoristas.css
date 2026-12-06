@@ -1,0 +1,6 @@
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+ul { padding-left: 20px; color: var(--soft); }
+.img { aspect-ratio: 16 / 10; }
+form { display: grid; gap: 14px; align-content: start; }
+.aviso { background: var(--paper); border-left: 4px solid var(--red); padding: 12px 14px; border-radius: 6px; margin: 0; }
+@media (max-width: 760px) { .dos { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,22 @@
+<section class="band" id="mayoristas">
+  <div class="wrap dos">
+    <div>
+      <h2>Para restaurantes y almacenes</h2>
+      <p>Vendemos por kilo a cocinas, sangucherías y almacenes gourmet, con precio por volumen y entrega semanal.</p>
+      <ul>
+        <li>Piezas enteras o laminadas al grosor que necesites</li>
+        <li>Pedido mínimo de 5 kg</li>
+        <li>Factura y pago a 30 días para clientes recurrentes</li>
+      </ul>
+      <div class="foto img"><img [src]="foto" alt="Vitrina de fiambres y quesos" loading="lazy" (error)="ocultar($event)"></div>
+    </div>
+    <form (ngSubmit)="enviar()">
+      <label for="m-negocio">Nombre del negocio<input id="m-negocio" name="negocio" [(ngModel)]="negocio" autocomplete="organization"></label>
+      <label for="m-contacto">Correo o teléfono<input id="m-contacto" name="contacto" [(ngModel)]="contacto"></label>
+      <label for="m-kilos">Kilos estimados por semana<input id="m-kilos" name="kilos" type="number" min="5" inputmode="numeric" [(ngModel)]="kilos"></label>
+      <label for="m-detalle">¿Qué productos te interesan?<textarea id="m-detalle" name="detalle" [(ngModel)]="detalle"></textarea></label>
+      <button class="btn btn-rojo" type="submit">Preparar solicitud por WhatsApp</button>
+      @if (aviso) { <p class="aviso">{{ aviso }}</p> }
+    </form>
+  </div>
+</section>

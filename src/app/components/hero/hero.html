@@ -1,0 +1,15 @@
+<section class="band hero" id="inicio" [style.background-image]="'linear-gradient(90deg, rgba(60,6,16,.92), rgba(60,6,16,.55) 60%, rgba(0,0,0,.25)), ' + fondo">
+  <div class="wrap contenido">
+    <h1>Jamón y tocino hechos a mano</h1>
+    <p>En C&amp;C curamos, ahumamos y cortamos nuestros productos en pequeños lotes, con cerdo nacional y sal de mar. Pide en línea y retira en el local o recibe en tu casa.</p>
+    <div class="acciones">
+      <a class="btn claro" href="#productos">Ver productos</a>
+      <a class="btn borde" href="#mayoristas">Soy restaurante</a>
+    </div>
+  </div>
+  <div class="datos">
+    @for (d of datos; track d.titulo) {
+      <div><b>{{ d.titulo }}</b>{{ d.texto }}</div>
+    }
+  </div>
+</section>

@@ -1,0 +1,39 @@
+<section class="band" id="productos">
+  <div class="wrap">
+    <div class="cabecera">
+      <div>
+        <h2>Productos</h2>
+        <p>Elige formato y agrégalo al carrito. Al final armamos tu pedido y lo envías por WhatsApp.</p>
+      </div>
+      <span class="note">Productos y precios de ejemplo, en pesos chilenos con IVA.</span>
+    </div>
+
+    <div class="filtros">
+      @for (c of categorias; track c.valor) {
+        <button class="chip" [attr.aria-pressed]="filtro() === c.valor" (click)="filtro.set(c.valor)">{{ c.texto }}</button>
+      }
+    </div>
+
+    <div class="grilla">
+      @for (p of lista(); track p.id) {
+        <article class="tarjeta">
+          <div class="foto img"><img [src]="urlImagen(p.imagen, 700)" [alt]="p.nombre" loading="lazy" (error)="ocultar($event)"></div>
+          <div class="cuerpo">
+            @if (p.etiqueta) { <span class="tag">{{ p.etiqueta }}</span> }
+            <h3>{{ p.nombre }}</h3>
+            <p>{{ p.descripcion }}</p>
+            <div class="compra">
+              <select [id]="'formato-' + p.id" [attr.aria-label]="'Formato de ' + p.nombre" (change)="elegir(p.id, $any($event.target).value)">
+                @for (f of p.formatos; track f.etiqueta; let i = $index) {
+                  <option [value]="i">{{ f.etiqueta }}</option>
+                }
+              </select>
+              <span class="precio">{{ clp(p.formatos[formatoDe(p.id)].precio) }}</span>
+            </div>
+            <button class="btn btn-rojo" (click)="agregar(p.id)">Agregar</button>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

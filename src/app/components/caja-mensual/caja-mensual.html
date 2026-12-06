@@ -1,0 +1,17 @@
+<section class="band caja" id="caja">
+  <div class="wrap dos">
+    <div>
+      <h2>Caja C&amp;C mensual</h2>
+      <p>Una suscripción con lo mejor del mes: llega el primer sábado y se pausa o cancela cuando quieras. Para el negocio es ingreso fijo y producción planificada; para ti, precio preferente.</p>
+    </div>
+    <div class="ticket">
+      <div class="foto img"><img [src]="foto" alt="Tocino dorándose en sartén" loading="lazy" (error)="ocultar($event)"></div>
+      <strong>Cada mes incluye</strong>
+      <ul>
+        @for (item of incluye; track item) { <li>{{ item }}</li> }
+      </ul>
+      <div class="precio-fila"><span class="precio">{{ precio }}</span><span class="note">al mes, despacho incluido en Santiago</span></div>
+      <button class="btn btn-rojo" (click)="suscribirse()">Agregar suscripción al carrito</button>
+    </div>
+  </div>
+</section>

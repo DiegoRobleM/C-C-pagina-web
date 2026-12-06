@@ -1,0 +1,15 @@
+<section class="band proceso" id="proceso">
+  <div class="wrap">
+    <div class="foto banner"><img [src]="foto" alt="Tocino colgado de ganchos para el ahumado" loading="lazy" (error)="ocultar($event)"></div>
+    <h2>Cómo lo hacemos</h2>
+    <div class="pasos">
+      @for (p of pasos; track p.titulo) {
+        <div class="paso">
+          <span class="cuando">{{ p.cuando }}</span>
+          <h3>{{ p.titulo }}</h3>
+          <p>{{ p.texto }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

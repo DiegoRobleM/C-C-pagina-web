@@ -1,0 +1,15 @@
+<header class="top">
+  <div class="wrap fila">
+    <a class="logo" href="#inicio">C&amp;C<small>Carnicería artesanal</small></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#productos">Productos</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#caja">Caja mensual</a>
+      <a href="#mayoristas">Mayoristas</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <button class="btn boton-carrito" (click)="carrito.abierto.set(true)" aria-label="Abrir carrito">
+      Carrito <b>{{ carrito.cantidadTotal() }}</b>
+    </button>
+  </div>
+</header>

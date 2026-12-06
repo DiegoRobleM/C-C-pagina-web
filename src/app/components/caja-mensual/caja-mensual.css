@@ -1,0 +1,9 @@
+.caja { background: var(--paper); }
+.dos { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+p { color: var(--soft); max-width: 52ch; }
+.ticket { background: var(--bg); border: 2px dashed var(--red); border-radius: 16px; padding: 24px; display: grid; gap: 12px; }
+.img { aspect-ratio: 16 / 9; }
+ul { margin: 0; padding-left: 20px; }
+.precio-fila { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.precio { font-family: "Alfa Slab One", serif; font-size: 32px; color: var(--red); white-space: nowrap; }
+@media (max-width: 760px) { .dos { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,10 @@
+<section class="band faq" id="faq">
+  <div class="wrap dos">
+    <h2>Preguntas frecuentes</h2>
+    <div>
+      @for (item of preguntas; track item.p; let primero = $first) {
+        <details [open]="primero"><summary>{{ item.p }}</summary><p>{{ item.r }}</p></details>
+      }
+    </div>
+  </div>
+</section>
